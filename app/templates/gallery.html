@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Gallery | ProAxis Bodyshop{% endblock %}
+{% block content %}
+<section class="container py-5">
+    <h1 class="mb-4">Gallery</h1>
+    {% if items %}
+    <div class="row g-4">
+        {% for item in items %}
+        <div class="col-md-4">
+            <div class="card h-100">
+                <img src="{{ item.image_url }}" class="card-img-top" alt="{{ item.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="card-text">{{ item.description or "" }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">Gallery items will appear here once uploaded.</p>
+    {% endif %}
+</section>
+{% endblock %}
